@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-bg text-text font-sans;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-bg font-semibold px-4 py-2 rounded-lg hover:bg-blue-400 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-card border border-border text-text px-4 py-2 rounded-lg hover:bg-border transition-colors duration-200;
+  }
+  .btn-danger {
+    @apply bg-danger text-white px-4 py-2 rounded-lg hover:bg-red-400 transition-colors duration-200;
+  }
+  .input-field {
+    @apply w-full bg-card border border-border text-text placeholder-muted rounded-lg px-4 py-2.5 focus:outline-none focus:border-accent transition-colors duration-200;
+  }
+  .card {
+    @apply bg-card border border-border rounded-xl p-6;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-blue  { @apply badge bg-blue-900/40 text-accent border border-blue-800/50; }
+  .badge-green { @apply badge bg-green-900/40 text-success border border-green-800/50; }
+  .badge-yellow { @apply badge bg-yellow-900/40 text-warning border border-yellow-800/50; }
+  .badge-red   { @apply badge bg-red-900/40 text-danger border border-red-800/50; }
+  .badge-gray  { @apply badge bg-border text-muted; }
+}
